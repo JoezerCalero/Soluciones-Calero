@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Cielo Raso PVC</title>
+    <!-- Enlace a la hoja de estilos externa -->
+    <link rel="stylesheet" href="/Soluciones-Calero/presupuesto/style.css">
+    <!-- Librería html2pdf.js cargada vía CDN (no requiere descarga manual) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Calculadora de Presupuestos - Cielo Raso PVC</h1>
+        <p>Automatización de materiales y generación instantánea de reportes en PDF</p>
+    </header>
+
+    <div class="container">
+        <!-- Formulario de Inputs -->
+        <div class="card">
+            <h2>📐 Medidas del Área</h2>
+            <form id="calc-form">
+                <div class="form-group">
+                    <label for="largo">Largo del Área</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="largo" step="0.01" min="0.1" placeholder="Ej. 4.50" required>
+                        <span class="input-unit">m</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="ancho">Ancho del Área</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="ancho" step="0.01" min="0.1" placeholder="Ej. 3.00" required>
+                        <span class="input-unit">m</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="altura">Altura de Refuerzo / Postes Suspendidos</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="altura" step="0.01" min="0.1" value="0.50" placeholder="Ej. 0.50" required>
+                        <span class="input-unit">m</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="orientacion">Orientación de las Láminas</label>
+                    <div class="input-wrapper">
+                        <select id="orientacion">
+                            <option value="auto">Optimizar Automáticamente (Ahorro de Material)</option>
+                            <option value="largo">A lo largo del área</option>
+                            <option value="ancho">A lo ancho del área</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">
+                    ⚡ Calcular Materiales
+                </button>
+            </form>
+        </div>
+
+        <!-- Resultados y Resumen -->
+        <div class="card">
+            <h2>📋 Lista de Materiales Requeridos</h2>
+            
+            <div class="summary-box">
+                <div class="summary-item">
+                    <h4>Área Total</h4>
+                    <p id="res-area">0.00 m²</p>
+                </div>
+                <div class="summary-item">
+                    <h4>Perímetro Total</h4>
+                    <p id="res-perimetro">0.00 m</p>
+                </div>
+            </div>
+
+            <table class="material-table">
+                <thead>
+                    <tr>
+                        <th style="width: 25%; text-align: center;">Cantidad</th>
+                        <th>Descripción Del Material</th>
+                    </tr>
+                </thead>
+                <tbody id="materials-tbody">
+                    <tr>
+                        <td colspan="2" class="empty-msg">
+                            Ingrese las medidas y presione "Calcular Materiales".
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Botón de descarga de PDF -->
+            <button id="btn-pdf" class="btn btn-pdf-download" style="display: none;" onclick="descargarPDF()">
+                📥 Descargar Presupuesto en PDF
+            </button>
+        </div>
+    </div>
+
+    <!-- Plantilla oculta para el diseño del documento PDF -->
+    <div id="pdf-container">
+        <div id="pdf-content">
+            <div class="pdf-header">
+                <div>
+                    <h1>PRESUPUESTO DE MATERIALES</h1>
+                    <p>Cielo Raso PVC - Proyecto y Estructura</p>
+                </div>
+                <div class="pdf-date">
+                    <p id="pdf-fecha"></p>
+                </div>
+            </div>
+
+            <div class="pdf-specs">
+                <h3>Dimensiones y Especificaciones</h3>
+                <table>
+                    <tr>
+                        <td><strong>Largo del Área:</strong> <span id="pdf-largo">0</span> m</td>
+                        <td><strong>Ancho del Área:</strong> <span id="pdf-ancho">0</span> m</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Altura Refuerzo:</strong> <span id="pdf-altura">0</span> m</td>
+                        <td><strong>Área Total:</strong> <span id="pdf-area-val">0</span> m²</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h3 class="pdf-section-title">Listas De Materiales</h3>
+            <table class="pdf-table">
+                <thead>
+                    <tr>
+                        <th style="width: 22%; text-align: center;">Cantidad</th>
+                        <th style="text-align: left;">Descripción Del Material</th>
+                    </tr>
+                </thead>
+                <tbody id="pdf-materials-body">
+                    <!-- Filas generadas dinámicamente desde script.js -->
+                </tbody>
+            </table>
+
+            <div class="pdf-footer">
+                <p><strong>Cálculo Automático de Presupuesto para Cielo Raso PVC</strong></p>
+                <p>Documento generado para fines de cotización y planificación de obra.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Sistema de Presupuestos para Cielo Raso PVC</p>
+    </footer>
+
+    <!-- Enlace al archivo de lógica JavaScript -->
+    <script src="/Soluciones-Calero/presupuesto/"></script>
+</body>
+</html>

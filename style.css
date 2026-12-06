@@ -1,0 +1,18 @@
+:root{
+    /* Colores principales */
+    --color-gris-grafito: #404040;
+    --color-amarillo-rayo: #FFC82E;
+
+    /* Colores azules */
+    --color-azul-claro: #0F14FF;
+    --color-azul-noche: #0A0F5C;
+    --color-azul-cielo: #DCE4FF;
+    
+    /* Colores neutros */
+    --color-negro: #000000;
+    --color-blanco: #FFFFFF;
+}
+
+*{
+    background-color: var(--color-blanco);
+}
