@@ -1,13 +1,27 @@
 :root {
-    --primary-color: #201751;
-    --primary-light: #34287c;
-    --accent-color: #2563eb;
-    --accent-hover: #1d4ed8;
-    --bg-color: #f8fafc;
-    --card-bg: #ffffff;
-    --text-dark: #1e293b;
+    /* Colores principales */
+    --color-gris-grafito: #404040;
+    --color-amarillo-rayo: #FFC82E;
+
+    /* Colores azules */
+    --color-azul-claro: #0F14FF;
+    --color-azul-noche: #0A0F5C;
+    --color-azul-cielo: #DCE4FF;
+    
+    /* Colores neutros */
+    --color-negro: #000000;
+    --color-blanco: #FFFFFF;
+
+    /* Mapeo funcional para la interfaz */
+    --primary-color: var(--color-azul-noche);
+    --primary-light: var(--color-azul-claro);
+    --accent-color: var(--color-amarillo-rayo);
+    --accent-hover: #e5b222;
+    --bg-color: #f4f6fb;
+    --card-bg: var(--color-blanco);
+    --text-dark: var(--color-gris-grafito);
     --text-muted: #64748b;
-    --border-color: #e2e8f0;
+    --border-color: #cbd5e1;
 }
 
 * {
@@ -26,36 +40,37 @@ body {
 }
 
 header {
-    background-color: var(--primary-color);
-    color: #ffffff;
+    background-color: var(--color-azul-noche);
+    color: var(--color-blanco);
     padding: 1.5rem 2rem;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.15);
     text-align: center;
+    border-bottom: 4px solid var(--color-amarillo-rayo);
 }
 
 header h1 {
     font-size: 1.8rem;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.5px;
 }
 
 header p {
-    color: #cbd5e1;
+    color: var(--color-azul-cielo);
     font-size: 0.95rem;
     margin-top: 0.3rem;
 }
 
 .container {
-    max-width: 1100px;
+    max-width: 1150px;
     margin: 2rem auto;
     padding: 0 1rem;
     width: 100%;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.05fr 0.95fr;
     gap: 2rem;
 }
 
-@media (max-width: 850px) {
+@media (max-width: 900px) {
     .container {
         grid-template-columns: 1fr;
     }
@@ -64,32 +79,56 @@ header p {
 .card {
     background: var(--card-bg);
     border-radius: 12px;
-    padding: 2rem;
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+    padding: 1.8rem;
+    box-shadow: 0 10px 15px -3px rgba(10, 15, 92, 0.06), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
     border: 1px solid var(--border-color);
 }
 
 .card h2 {
-    color: var(--primary-color);
-    font-size: 1.3rem;
+    color: var(--color-azul-noche);
+    font-size: 1.25rem;
     margin-bottom: 1.2rem;
     padding-bottom: 0.5rem;
-    border-bottom: 2px solid var(--border-color);
+    border-bottom: 2px solid var(--color-azul-cielo);
     display: flex;
     align-items: center;
     gap: 0.5rem;
 }
 
+.form-row {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 1rem;
+}
+
+.form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-row-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.8rem;
+}
+
+@media (max-width: 550px) {
+    .form-row, .form-row-2, .form-row-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
 .form-group {
-    margin-bottom: 1.2rem;
+    margin-bottom: 1.1rem;
 }
 
 .form-group label {
     display: block;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 600;
-    color: var(--text-dark);
-    margin-bottom: 0.4rem;
+    color: var(--color-gris-grafito);
+    margin-bottom: 0.35rem;
 }
 
 .input-wrapper {
@@ -99,34 +138,39 @@ header p {
 }
 
 .input-wrapper input,
-.input-wrapper select {
+.input-wrapper select,
+.input-wrapper textarea {
     width: 100%;
-    padding: 0.75rem 1rem;
+    padding: 0.7rem 0.9rem;
     border: 1.5px solid var(--border-color);
     border-radius: 8px;
-    font-size: 1rem;
+    font-size: 0.95rem;
     outline: none;
     transition: all 0.2s ease;
-    background-color: #ffffff;
+    background-color: var(--color-blanco);
+    color: var(--color-gris-grafito);
+    font-family: inherit;
 }
 
 .input-wrapper input:focus,
-.input-wrapper select:focus {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(32, 23, 81, 0.15);
+.input-wrapper select:focus,
+.input-wrapper textarea:focus {
+    border-color: var(--color-azul-claro);
+    box-shadow: 0 0 0 3px var(--color-azul-cielo);
 }
 
 .input-unit {
     position: absolute;
-    right: 1rem;
+    right: 0.8rem;
     color: var(--text-muted);
-    font-size: 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 600;
     pointer-events: none;
 }
 
 .btn {
-    background-color: var(--primary-color);
-    color: white;
+    background-color: var(--color-azul-noche);
+    color: var(--color-blanco);
     border: none;
     padding: 0.85rem 1.5rem;
     border-radius: 8px;
@@ -142,28 +186,28 @@ header p {
 }
 
 .btn:hover {
-    background-color: var(--primary-light);
-}
-
-.btn:active {
-    transform: scale(0.99);
+    background-color: var(--color-azul-claro);
 }
 
 .btn-pdf-download {
-    background-color: var(--accent-color);
+    background-color: var(--color-amarillo-rayo);
+    color: var(--color-azul-noche);
     margin-top: 1.2rem;
-    font-size: 1.05rem;
-    padding: 1rem;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 0.95rem;
+    box-shadow: 0 4px 10px rgba(255, 200, 46, 0.35);
 }
 
 .btn-pdf-download:hover {
     background-color: var(--accent-hover);
+    color: var(--color-negro);
 }
 
 .summary-box {
-    background-color: #e0e7ff;
+    background-color: var(--color-azul-cielo);
     border-radius: 8px;
-    padding: 1rem;
+    padding: 0.9rem;
     margin-bottom: 1rem;
     display: flex;
     justify-content: space-around;
@@ -171,43 +215,46 @@ header p {
 }
 
 .summary-item h4 {
-    font-size: 0.8rem;
-    color: var(--text-muted);
+    font-size: 0.75rem;
+    color: var(--color-gris-grafito);
     text-transform: uppercase;
 }
 
 .summary-item p {
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: var(--primary-color);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-azul-noche);
 }
 
 .material-table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 1rem;
+    margin-top: 0.5rem;
+    font-size: 0.92rem;
 }
 
 .material-table th,
 .material-table td {
-    padding: 0.75rem 1rem;
+    padding: 0.65rem 0.75rem;
     text-align: left;
     border-bottom: 1px solid var(--border-color);
 }
 
 .material-table th {
-    background-color: #f1f5f9;
-    color: var(--primary-color);
-    font-size: 0.85rem;
+    background-color: var(--color-azul-cielo);
+    color: var(--color-azul-noche);
+    font-size: 0.8rem;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+}
+
+.material-table td.qty,
+.material-table td.unit {
+    text-align: center;
 }
 
 .material-table td.qty {
-    font-weight: bold;
-    color: var(--primary-color);
-    width: 25%;
-    text-align: center;
+    font-weight: 700;
+    color: var(--color-azul-claro);
 }
 
 .empty-msg {
@@ -220,13 +267,13 @@ footer {
     margin-top: auto;
     text-align: center;
     padding: 1.5rem;
-    color: var(--text-muted);
+    color: var(--color-gris-grafito);
     font-size: 0.85rem;
 }
 
-/* =========================================
-   ESTILOS DE LA PLANTILLA DEL PDF
-   ========================================= */
+/* =========================================================
+   ESTILOS DE LA PLANTILLA PDF (ESTILO MHC)
+   ========================================================= */
 #pdf-container {
     position: absolute;
     left: -9999px;
@@ -234,115 +281,243 @@ footer {
 }
 
 #pdf-content {
-    width: 750px;
-    padding: 35px;
+    width: 760px;
+    padding: 28px 32px;
     font-family: 'Segoe UI', Arial, sans-serif;
-    color: #1e293b;
-    background: #ffffff;
+    color: var(--color-gris-grafito);
+    background: var(--color-blanco);
 }
 
-.pdf-header {
-    background-color: #201751;
-    color: white;
-    padding: 20px;
-    border-radius: 6px;
-    margin-bottom: 20px;
+/* Encabezado MHC */
+.mhc-header {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 14px;
 }
 
-.pdf-header h1 {
-    margin: 0;
+.mhc-logo-box {
+    background-color: var(--color-azul-noche);
+    color: var(--color-amarillo-rayo);
+    font-weight: 800;
     font-size: 20px;
-    text-transform: uppercase;
     letter-spacing: 1px;
-}
-
-.pdf-header p {
-    margin: 4px 0 0 0;
-    font-size: 12px;
-    color: #cbd5e1;
-}
-
-.pdf-date {
-    text-align: right;
-    font-size: 12px;
-    color: #e2e8f0;
-    font-weight: bold;
-}
-
-.pdf-specs {
-    background-color: #f8fafc;
-    border: 1px solid #e2e8f0;
+    padding: 14px 16px;
     border-radius: 6px;
-    padding: 15px;
-    margin-bottom: 20px;
+    border-bottom: 3px solid var(--color-amarillo-rayo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 82px;
+    height: 62px;
 }
 
-.pdf-specs h3 {
-    margin-top: 0;
-    color: #201751;
-    font-size: 13px;
-    border-bottom: 1px solid #cbd5e1;
-    padding-bottom: 5px;
-    margin-bottom: 10px;
-    text-transform: uppercase;
+.mhc-company-info {
+    flex: 1;
 }
 
-.pdf-specs table {
+.mhc-company-info h1 {
+    font-size: 16px;
+    color: var(--color-azul-noche);
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    margin: 0;
+}
+
+.mhc-subtitle {
+    font-size: 9.5px;
+    color: var(--color-gris-grafito);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+}
+
+.mhc-divider {
+    height: 2.5px;
+    background: linear-gradient(90deg, var(--color-azul-noche) 75%, var(--color-amarillo-rayo) 25%);
+    margin: 7px 0;
+}
+
+.mhc-company-info h2 {
+    font-size: 13.5px;
+    color: var(--color-azul-noche);
+    font-weight: 700;
+    margin: 0;
+}
+
+.mhc-doc-desc {
+    font-size: 10.5px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+/* Tabla de Metadatos */
+.mhc-meta-table {
     width: 100%;
-    font-size: 12px;
-    color: #334155;
     border-collapse: collapse;
+    margin-bottom: 16px;
+    font-size: 11px;
+    border: 1px solid #cbd5e1;
 }
 
-.pdf-specs td {
-    padding: 4px 0;
+.mhc-meta-table td {
+    padding: 6px 10px;
+    border: 1px solid #cbd5e1;
 }
 
-.pdf-section-title {
-    color: #201751;
-    font-size: 14px;
-    margin-bottom: 10px;
-    text-transform: uppercase;
+.mhc-meta-table .meta-label {
+    background-color: var(--color-azul-cielo);
+    color: var(--color-azul-noche);
+    font-weight: 700;
+    width: 14%;
 }
 
-.pdf-table {
+.mhc-meta-table .meta-val {
+    color: var(--color-negro);
+    width: 36%;
+}
+
+/* Títulos de Sección */
+.mhc-section-header {
+    background-color: var(--color-azul-noche);
+    color: var(--color-blanco);
+    border-left: 4px solid var(--color-amarillo-rayo);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 6px 10px;
+    letter-spacing: 0.5px;
+    margin-top: 10px;
+}
+
+/* Tabla Mano de Obra */
+.mhc-labor-table {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: 25px;
-    font-size: 12px;
+    margin-bottom: 16px;
+    font-size: 11px;
 }
 
-.pdf-table th {
-    background-color: #201751;
-    color: white;
-    padding: 8px 10px;
-    border: 1px solid #201751;
+.mhc-labor-table th {
+    background-color: #e2e8f0;
+    color: var(--color-azul-noche);
+    padding: 6px 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 10.5px;
 }
 
-.pdf-table td {
+.mhc-labor-table td {
     padding: 7px 10px;
     border: 1px solid #cbd5e1;
-    color: #334155;
 }
 
-.pdf-table td.pdf-qty {
-    text-align: center;
-    font-weight: bold;
-    color: #201751;
+.mhc-total-row td {
+    background-color: var(--color-azul-cielo);
+    font-weight: 700;
+    color: var(--color-azul-noche);
 }
 
-.pdf-table tr:nth-child(even) {
-    background-color: #f8fafc;
+/* Tabla Principal de Materiales */
+.mhc-mat-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    font-size: 11px;
 }
 
-.pdf-footer {
-    margin-top: 30px;
-    border-top: 1px solid #cbd5e1;
-    padding-top: 12px;
-    text-align: center;
+.mhc-mat-table th {
+    background-color: #e2e8f0;
+    color: var(--color-azul-noche);
+    padding: 6px 8px;
+    border: 1px solid #cbd5e1;
     font-size: 10px;
+    font-weight: 700;
+}
+
+.mhc-mat-table td {
+    padding: 5.5px 8px;
+    border: 1px solid #cbd5e1;
+    color: var(--color-gris-grafito);
+}
+
+.mhc-cat-row td {
+    background-color: var(--color-azul-cielo);
+    color: var(--color-azul-noche);
+    font-weight: 700;
+    font-size: 10.5px;
+    padding: 6px 8px;
+}
+
+.mhc-qty-cell {
+    text-align: center;
+    font-weight: 700;
+    color: var(--color-azul-noche);
+}
+
+.mhc-unit-cell {
+    text-align: center;
+    color: var(--color-gris-grafito);
+}
+
+/* Notas Técnicas */
+.mhc-notes-box {
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid var(--color-amarillo-rayo);
+    padding: 10px 14px;
+    font-size: 10px;
+    color: var(--color-gris-grafito);
+    margin-bottom: 28px;
+}
+
+.mhc-notes-box strong {
+    color: var(--color-azul-noche);
+    display: block;
+    margin-bottom: 4px;
+    font-size: 10.5px;
+}
+
+.mhc-notes-box ul {
+    margin-left: 16px;
+    line-height: 1.45;
+}
+
+/* Firmas */
+.mhc-signatures {
+    display: flex;
+    justify-content: space-between;
+    gap: 60px;
+    margin-top: 32px;
+    margin-bottom: 18px;
+    padding: 0 25px;
+}
+
+.sig-box {
+    flex: 1;
+    text-align: center;
+}
+
+.sig-line {
+    border-top: 1px solid var(--color-gris-grafito);
+    margin-bottom: 5px;
+}
+
+.sig-name {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-azul-noche);
+}
+
+.sig-role {
+    font-size: 9.5px;
+    color: #64748b;
+}
+
+/* Pie de página del PDF */
+.mhc-page-footer {
+    border-top: 1px solid #cbd5e1;
+    padding-top: 6px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9.5px;
     color: #64748b;
 }

@@ -1,0 +1,98 @@
+<!-- =========================================================
+     PLANTILLA PDF (DISEÑO SOLUCIONES CALERO)
+     Se carga dinámicamente en #pdf-container mediante fetch()
+     ========================================================= -->
+<div id="pdf-content">
+    <!-- Encabezado Corporativo -->
+    <div class="mhc-header">
+        <div class="mhc-logo-box">MHC</div>
+        <div class="mhc-company-info">
+            <h1>SOLUCIONES CALERO</h1>
+            <p class="mhc-subtitle">INSTALACIONES DE CIELO RASO PVC </p>
+            <div class="mhc-divider"></div>
+            <h2>LISTADO DE MATERIALES Y PRESUPUESTO DE CIELO RASO PVC</h2>
+            <p class="mhc-doc-desc">Detalle de insumos requeridos y cotización de mano de obra</p>
+        </div>
+    </div>
+
+    <!-- Tabla de Metadatos del Proyecto -->
+    <table class="mhc-meta-table">
+        <tr>
+            <td class="meta-label">CLIENTE:</td>
+            <td class="meta-val" id="pdf-cliente">---</td>
+            <td class="meta-label">FECHA:</td>
+            <td class="meta-val" id="pdf-fecha">---</td>
+        </tr>
+        <tr>
+            <td class="meta-label">PROYECTO:</td>
+            <td class="meta-val" id="pdf-proyecto">Instalación de Cielo Raso PVC</td>
+            <td class="meta-label">MONEDA:</td>
+            <td class="meta-val">Córdobas (C$)</td>
+        </tr>
+    </table>
+
+    <!-- Sección 1: Resumen de Mano de Obra -->
+    <div class="mhc-section-header">1. RESUMEN DE MANO DE OBRA</div>
+    <table class="mhc-labor-table">
+        <thead>
+            <tr>
+                <th style="text-align: left;">CONCEPTO</th>
+                <th style="width: 25%; text-align: right;">MONTO (C$)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td id="pdf-concepto-mo">Mano de obra por instalación completa de cielo raso PVC según listado de materiales</td>
+                <td style="text-align: right;" id="pdf-monto-mo">C$ 0.00</td>
+            </tr>
+            <tr class="mhc-total-row">
+                <td style="text-align: right;">Total Mano de Obra</td>
+                <td style="text-align: right;" id="pdf-total-mo">C$ 0.00</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Sección 2: Listado de Materiales Requeridos -->
+    <div class="mhc-section-header">2. LISTADO DE MATERIALES REQUERIDOS</div>
+    <table class="mhc-mat-table">
+        <thead>
+            <tr>
+                <th style="width: 11%; text-align: center;">CANT.</th>
+                <th style="width: 15%; text-align: center;">UNIDAD</th>
+                <th style="text-align: left;">DESCRIPCIÓN DEL MATERIAL</th>
+                <th style="width: 18%; text-align: center;">PRECIO REF.<br>(C$)</th>
+            </tr>
+        </thead>
+        <tbody id="pdf-materials-body">
+            <!-- Filas agrupadas por categoría generadas en script.js -->
+        </tbody>
+    </table>
+
+    <!-- Notas Técnicas -->
+    <div class="mhc-notes-box">
+        <strong>Notas técnicas y observaciones:</strong>
+        <ul id="pdf-notas-list">
+            <!-- Notas dinámicas -->
+        </ul>
+    </div>
+
+    <!-- Bloques de Firma -->
+    <div class="mhc-signatures">
+        <div class="sig-box">
+            <div class="sig-line"></div>
+            <p class="sig-name">Soluciones Calero</p>
+            <p class="sig-role">Técnico Instalador</p>
+        </div>
+        <div class="sig-box">
+            <div class="sig-line"></div>
+            <p class="sig-name" id="pdf-firma-cliente">Cliente</p>
+            <p class="sig-role">Aceptado por</p>
+        </div>
+    </div>
+
+    <!-- Pie de Página -->
+    <div class="mhc-page-footer">
+        <span>Soluciones Calero</span>
+        <span id="pdf-footer-cliente">Cliente: ---</span>
+    </div>
+</div>
