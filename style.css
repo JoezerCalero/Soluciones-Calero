@@ -20,7 +20,7 @@
 }
 
 .navbar {
-  width: 80%;
+  width: 100%;
   margin: 10px auto;
   background: var(--color-azul-noche);
   border-radius: 35px;
@@ -32,7 +32,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 1200px;
+  max-width: 100%;
   margin: auto;
   gap: 25px;
 }
@@ -108,12 +108,13 @@
 }
 
 .hero-section {
+    /*width: 100%;*/
     display: flex;
     justify-content: center;
-    align-items: center;
-    
+    align-content: center;
 }
 .hero-section img{
-    max-width: 100%;
+    width: 100%;
     height: auto;
+    display: block;
 }
