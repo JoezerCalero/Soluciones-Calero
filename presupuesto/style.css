@@ -48,6 +48,12 @@ header {
     border-bottom: 4px solid var(--color-amarillo-rayo);
 }
 
+.inicio{
+    color: var(--color-blanco);
+}
+.inicio:hover{
+    color: var(--accent-hover);
+}
 header h1 {
     font-size: 1.8rem;
     font-weight: 700;

@@ -19,6 +19,29 @@
   box-sizing: border-box;
 }
 
+.navbar{
+    border-radius: 35px;
+    background-color: var(--color-negro);
+    align-items: center;
+}
+.nav-container{
+    display: flex;
+    padding: 1%;
+    text-align: center;
+    justify-content: center;
+    font-weight: bold;
+}
+.nav-menu a{
+    
+    color: #FFFFFF;
+}
+.nav-container a:before{
+    color: var(--color-negro);
+
+}
+nav a:hover{
+    color: var(--color-amarillo-rayo);
+}
 
 .hero-section {
     /*width: 100%;*/
@@ -27,7 +50,7 @@
     align-content: center;
 }
 .hero-section img{
-    width: 100%;
+    width: 90%;
     height: auto;
     display: block;
 }
