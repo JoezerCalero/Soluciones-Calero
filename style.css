@@ -18,7 +18,34 @@
   padding: 0;
   box-sizing: border-box;
 }
-
+.navbar {
+    width: 100%;
+}
+.nav-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: var(--color-blanco);
+    padding: 25px 0px 25px 0px;
+}
+.nav-container a{
+    color: var(--color-negro);
+    text-decoration: none;
+}
+.navbar-logo {
+    max-height: 40px;
+    max-width: auto;
+}
+.nav-menu{
+    display: flex;
+    gap: 15px;
+}
+.navbar-btn {
+    background-color: var(--color-amarillo-rayo);
+    border-radius: 20px;
+    padding: 12px 20px 12px 20px;
+    font-weight: bold;
+}
 
 
 .hero-section {
