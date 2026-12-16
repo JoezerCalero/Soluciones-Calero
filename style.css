@@ -64,7 +64,7 @@
     color: var(--color-amarillo-rayo);
 }
 
-.hero-section{
+.hero{
     background-image: url(assets/image.webp);
     background-size: cover;
     background-repeat: no-repeat;
@@ -77,6 +77,9 @@
     padding: 50px 0px 0px 30px;
     
 }
+.hero-action{
+    padding: 60px 10px;
+}
 .description-btn a{
     text-decoration: none;
     color: var(--color-negro);
@@ -86,7 +89,7 @@
 }
 .description-btn .solicitar-btn{
     background-color: var(--color-amarillo-rayo);
-    outline: 1px solid var(--color-negro);
+    outline: 1px solid #FFC82E;
 }
 .description-btn .ver-btn{
     outline: 1px solid  var(--color-blanco);
