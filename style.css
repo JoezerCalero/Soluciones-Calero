@@ -122,6 +122,6 @@
         text-align: center;
     }
     .hero-section{
-    
+        outline: 1px solid red;
     }
 }
