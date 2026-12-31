@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="1000"
+   height="1000"
+   viewBox="0 0 264.5833 264.5833"
+   version="1.1"
+   id="svg1"
+   xml:space="preserve"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   sodipodi:docname="isotipo-main.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"><sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.68150253"
+     inkscape:cx="397.65076"
+     inkscape:cy="490.82723"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" /><defs
+     id="defs1"><inkscape:perspective
+       sodipodi:type="inkscape:persp3d"
+       inkscape:vp_x="0 : 285.9708 : 1"
+       inkscape:vp_y="0 : 973.54137 : 0"
+       inkscape:vp_z="289.14185 : 285.97079 : 1"
+       inkscape:persp3d-origin="144.57087 : 251.89683 : 1"
+       id="perspective24" /></defs><g
+     inkscape:label="SIMBOLO"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="matrix(1.5597696,0,0,1.5597696,-74.052854,-74.052853)"><path
+       style="display:inline;fill:#404040;fill-opacity:1;stroke:none;stroke-width:1.92336099;stroke-linecap:square;stroke-opacity:1;paint-order:markers fill stroke;stroke-dasharray:none"
+       d="m 132.30907,47.476786 73.44405,42.425681 -0.008,27.022173 h -22.77709 l 0.003,-13.88203 -50.66938,-29.267943 -50.684483,29.247823 -0.01,58.51323 50.669393,29.27296 50.6819,-29.25032 0.003,-13.92477 h 22.77991 l -0.0129,27.07999 -73.4543,42.39297 -73.443953,-42.43321 0.0201,-84.806083 z"
+       id="path4"
+       inkscape:label="C" /><path
+       id="path22"
+       style="display:inline;fill:#ffc82e;fill-opacity:1;stroke:#ffffff;stroke-width:0.64112033;stroke-linecap:square;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       d="M 97.842467,197.59045 167.96941,127.46353 H 138.6123 L 167.96941,67.711667 97.842467,137.83858 h 29.357113 z"
+       inkscape:label="Rayo" /></g></svg>

@@ -26,6 +26,7 @@
     flex-direction: column;
     justify-content: space-around;
     align-items: center;
+    gap: 10px;
     background-color: var(--color-blanco);
     padding: 25px 0px 25px 0px;
 }
@@ -33,14 +34,18 @@
     color: var(--color-negro);
     text-decoration: none;
 }
-.navbar-logo {
-    max-height: 40px;
-    transition: filter 0.3s;
+.logo-img{
+    width: 180px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    transition: filter 0.3;
+    
 }
 .nav-menu{
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 10px;
 }
 .nav-menu a{
     padding: 8px 0px;
@@ -74,11 +79,13 @@
 .description{
     color: #FFFFFF;
     display: flexbox;
-    padding: 50px 0px 0px 30px;
+    padding: 90px 0px 0px 25px;
     
 }
 .hero-action{
-    padding: 60px 10px;
+    padding: 20px 10px;
+    margin: 20px;
+    
 }
 .description-btn a{
     text-decoration: none;
